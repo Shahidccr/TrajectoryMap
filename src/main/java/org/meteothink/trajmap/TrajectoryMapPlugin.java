@@ -23,15 +23,15 @@ import java.util.List;
 
 /**
  * MeteoInfoMap plugin entry point for TrajectoryMap.
- * Adds a "Trajectory Map..." item to the Plugins menu.
+ * Adds a "Trajectory Map..." item to the Plugin menu.
  */
 public class TrajectoryMapPlugin implements IPlugin {
 
     /** One name for both entries. MeteoInfoMap shows it as a switch next to the menu items that open the windows. */
     static final String NAME = "TrajectoryMap on/off";
     private String name = NAME;
-    private String author = "";
-    private String version = "1.0";
+    private String author = HelpDialog.AUTHOR;
+    private String version = HelpDialog.VERSION;
     private String description = "Trajectory-based receptor modeling (Frequency, CFA, CWT, PSCF, "
             + "RTWC, SQRT-CWT), event analysis, emission inventory, GIS editing, Focus/Peak grid analysis, "
             + "and the AQI & Transport Study.";

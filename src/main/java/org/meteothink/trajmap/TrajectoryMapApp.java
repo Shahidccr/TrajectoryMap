@@ -18,7 +18,7 @@ package org.meteothink.trajmap;
 import javax.swing.*;
 import java.awt.*;
 
-/** Runs the two tools without MeteoInfoMap: double-click the jar, or java -jar trajectorymap-1.0.jar. */
+/** Runs the two tools without MeteoInfoMap: double-click the jar, or java -jar trajectorymap-1.0.1.jar. */
 public final class TrajectoryMapApp {
     private TrajectoryMapApp() {}
 

@@ -22,7 +22,7 @@ If a number looks wrong, say which table or figure, which value, and what you ex
    ```
    mvn package
    ```
-3. Copy `target/trajectorymap-1.0.jar` to `<MeteoInfo folder>/plugins/TrajectoryMap/` and restart MeteoInfoMap
+3. Copy `target/trajectorymap-1.0.1.jar` to `<MeteoInfo folder>/plugins/TrajectoryMap/` and restart MeteoInfoMap
    completely; a running MeteoInfoMap keeps the old jar.
 
 The code is in `src/main/java/org/meteothink/trajmap/`:

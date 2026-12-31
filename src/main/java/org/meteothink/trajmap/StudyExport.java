@@ -329,7 +329,7 @@ public class StudyExport {
                 + "Study-Tables.xlsx  every table, one sheet each (Table 1-9, S1-S7)\r\n"
                 + "Study-Data.xlsx    the derived data (daily, trajectories, cells, dispersion runs, mean paths)\r\n"
                 + "source/            Java source code of the plugin that produced these files\r\n\r\n"
-                + "How to reproduce: open AQI & Transport Study in TrajectoryMap (on its own or in the Plugins menu of MeteoInfoMap), select the daily file,\r\n"
+                + "How to reproduce: open AQI & Transport Study in TrajectoryMap (on its own or in the Plugin menu of MeteoInfoMap), select the daily file,\r\n"
                 + "the backward and forward trajectory folders and the daily and monthly concentration folders, keep the default settings, press Run, then Export all.\r\n";
     }
 }

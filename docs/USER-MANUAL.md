@@ -33,9 +33,9 @@ inside MeteoInfoMap the same windows open, but buttons and fonts may look a litt
 |---|---|---|
 | Choose it if | You only need TrajectoryMap, or you are not sure | You already work in MeteoInfoMap |
 | You need | 64-bit Windows, about 200 MB of disk space | MeteoInfoMap 4.x and the Java it runs on (8 or newer) |
-| Download | `TrajectoryMap-1.0-windows-portable.zip` | `trajectorymap-1.0.jar` |
+| Download | `TrajectoryMap-1.0.1-windows-portable.zip` | `trajectorymap-1.0.1.jar` |
 | Install | Extract the zip | Copy the jar into the plugins folder |
-| Start | `TrajectoryMap.exe` | **Plugins** menu |
+| Start | `TrajectoryMap.exe` | **Plugin** menu |
 
 Both have the same tools and give the same results. You can use both on one computer; they share the same saved settings.
 All files are on the [Releases](https://github.com/Shahidccr/TrajectoryMap/releases) page. To follow this manual, also
@@ -43,7 +43,7 @@ download `TrajectoryMap-demo-data.zip` and extract it.
 
 ### A. Portable program for Windows
 
-1. Right-click `TrajectoryMap-1.0-windows-portable.zip` and choose **Extract All…**. Any folder will do, for example
+1. Right-click `TrajectoryMap-1.0.1-windows-portable.zip` and choose **Extract All…**. Any folder will do, for example
    `D:\TrajectoryMap`. Do not start the program from inside the zip. A folder name in Bangla or another script needs
    Windows 10 version 1903 or later.
 2. Open the extracted `TrajectoryMap` folder and double-click **TrajectoryMap.exe**. Keep the `app` and `runtime` folders
@@ -67,19 +67,19 @@ For an icon on the desktop, right-click `TrajectoryMap.exe` and create a shortcu
    MeteoInfo\
    └── plugins\
        └── TrajectoryMap\
-           └── trajectorymap-1.0.jar
+           └── trajectorymap-1.0.1.jar
    ```
 
-   Do not extract the jar, and keep no other jar in this folder. If the file arrived as `trajectorymap-1.0.jar.zip`, rename
-   it to `trajectorymap-1.0.jar`.
-3. Start MeteoInfoMap, choose **Plugins → Plugin Manager** and press **Update List**. Tick **TrajectoryMap on/off** and close the
+   Do not extract the jar, and keep no other jar in this folder. If the file arrived as `trajectorymap-1.0.1.jar.zip`, rename
+   it to `trajectorymap-1.0.1.jar`.
+3. Start MeteoInfoMap, choose **Plugin → Plugin Manager** and press **Update List**. Tick **TrajectoryMap on/off** and close the
    window. MeteoInfoMap remembers this, so you do it only once.
-4. Choose **Plugins → AQI & Transport Study…** or **Plugins → Trajectory Map…**. The menu also has **TrajectoryMap on/off**, which
+4. Choose **Plugin → AQI & Transport Study…** or **Plugin → Trajectory Map…**. The menu also has **TrajectoryMap on/off**, which
    only switches the plugin on and off.
 
 ### Linux, macOS or your own Java
 
-With Java 8 or newer, `java -jar trajectorymap-1.0.jar` opens the same start window as the portable program. Only the
+With Java 8 or newer, `java -jar trajectorymap-1.0.1.jar` opens the same start window as the portable program. Only the
 weather map cannot be used this way. macOS has not been tested.
 
 > **From here on, everything is the same for A and B.**

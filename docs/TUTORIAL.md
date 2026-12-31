@@ -21,7 +21,7 @@ A short guide to the plugin: what to prepare, which buttons to press, and how ea
 | **AQI & Transport Study** | One-button analysis that links a daily air-quality series at a receptor (AQI, PM2.5, PM10, a gas or another quantity) to HYSPLIT trajectories and dispersion runs: clusters, PSCF/CWT maps, within-month regression with bootstrap intervals, local retention, figures, tables and Excel files. |
 | **Trajectory Map** | Interactive work with any trajectory or cdump set: maps, filters, grid statistics (frequency, PSCF, CWT, RTWC, SQRT-CWT, CFA), clustering, animation and a print layout. |
 
-In the program they are the first two buttons; in MeteoInfoMap they are in the **Plugins** menu
+In the program they are the first two buttons; in MeteoInfoMap they are in the **Plugin** menu
 (see [README](../README.md#installation)).
 This tutorial also opens inside the plugin: **Help → Tutorial** (F1) in Trajectory Map, or **Help & tutorial** in the
 study window.
@@ -75,7 +75,7 @@ that need it are skipped.
 
 ## 3. Run the AQI & Transport Study
 
-1. **Plugins → AQI & Transport Study → Inputs & Settings.**
+1. **Plugin → AQI & Transport Study → Inputs & Settings.**
 2. Press **Fill all from one folder…** and choose `My-Study`. Check the five paths.
 
    ![Inputs & Settings, filled in for the demo data](images/manual/03-inputs.png)
@@ -245,7 +245,7 @@ Grid size (0.25°, 0.5°, 1°), the endpoint count for full weight (61, 81, 101;
 
 ## 6. Trajectory Map in five minutes
 
-1. **Plugins → Trajectory Map → File → Open Trajectory Folder(s)…** and pick the tdump folders.
+1. **Plugin → Trajectory Map → File → Open Trajectory Folder(s)…** and pick the tdump folders.
 
    ![Trajectories of January and July on the map](images/manual/08-map-loaded.png)
 2. Under **Filter trajectories** in the side panel, choose a season, month or start height. The map, the analyses and the

@@ -31,7 +31,7 @@ import java.util.zip.ZipFile;
 /**
  * Checks the built jar without a display: every class loads the way MeteoInfoMap scans a plugin jar, one plugin
  * entry adds both tools, and the study runs on the demo data and exports every format.
- * Usage: java -cp target/trajectorymap-1.0.jar;target/test-classes;target/classes org.meteothink.trajmap.SmokeTest jar demo-data outDir
+ * Usage: java -cp target/trajectorymap-1.0.1.jar;target/test-classes;target/classes org.meteothink.trajmap.SmokeTest jar demo-data outDir
  * (use : instead of ; on Linux and macOS)
  */
 public class SmokeTest {
@@ -46,6 +46,10 @@ public class SmokeTest {
         int plugins = 0;
         URLClassLoader cl = new URLClassLoader(new URL[]{jar.toURI().toURL()});
         try (ZipFile z = new ZipFile(jar)) {
+            Properties pom = new Properties();
+            pom.load(z.getInputStream(z.getEntry("META-INF/maven/org.meteothink/trajectorymap/pom.properties")));
+            for (IPlugin p : new IPlugin[]{new StudyPlugin(), new TrajectoryMapPlugin()})
+                check(p.getAuthor().equals("Shahidul Islam") && p.getVersion().equals(pom.getProperty("version")), "Plugin Manager shows the author and the version of the jar: " + p.getAuthor() + ", " + p.getVersion());
             for (ZipEntry e : Collections.list(z.entries())) {
                 String n = e.getName();
                 if (!n.endsWith(".class")) continue;

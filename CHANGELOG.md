@@ -2,6 +2,14 @@
 
 Notable changes to TrajectoryMap. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-31
+
+- The Plugin Manager of MeteoInfoMap shows the author of the plugin; the field was empty.
+- The guides and the tutorial name the menu as MeteoInfoMap does: **Plugin**, not "Plugins".
+- New [installation guide](docs/INSTALL.md) with pictures.
+
+Calculations, figures and tables are the same as in 1.0.
+
 ## [1.0] - first public release
 
 - **Trajectory Map**: trajectory and cdump maps, filter by season, month and start height, grid statistics (frequency, PSCF, CWT, RTWC, SQRT-CWT, CFA),

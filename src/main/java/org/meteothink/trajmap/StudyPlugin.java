@@ -23,13 +23,13 @@ import java.util.List;
 
 /**
  * MeteoInfoMap plugin entry point for TrajectoryMap.
- * Adds a "AQI & Transport Study..." item to the Plugins menu.
+ * Adds a "AQI & Transport Study..." item to the Plugin menu.
  */
 public class StudyPlugin implements IPlugin {
 
     private String name = TrajectoryMapPlugin.NAME;
-    private String author = "";
-    private String version = "1.0";
+    private String author = HelpDialog.AUTHOR;
+    private String version = HelpDialog.VERSION;
     private String description = "HYSPLIT trajectory maps, clusters, PSCF and CWT, and the AQI & Transport Study (figures, tables and GIS layers from a daily AQI series).";
     private IApplication application;
     private List<JMenuItem> added = new ArrayList<>();

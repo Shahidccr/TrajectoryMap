@@ -12,7 +12,7 @@ column names cannot become Excel formulas in the exported CSV files, and damaged
 
 | Version | Security fixes |
 |---|---|
-| 1.0 (latest release) | Yes |
+| 1.0.1 (latest release) | Yes |
 | Older builds | No – please update to the latest release |
 
 ## Reporting a problem

@@ -22,7 +22,8 @@ import java.nio.charset.StandardCharsets;
 
 /** Help window: the tutorial, the copyright notice and the licence texts, all read from the plugin jar. */
 public final class HelpDialog {
-    public static final String VERSION = "1.0";
+    public static final String VERSION = "1.0.1";
+    static final String AUTHOR = "Shahidul Islam";
     public static final String COPYRIGHT = "Copyright (C) 2026 Shahidul Islam <shahidccr@gmail.com>";
     public static final String LICENCE_LINE = "Free software under the GNU Lesser General Public License, version 3 or later.";
 

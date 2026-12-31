@@ -18,7 +18,7 @@ seasonal transport study with one button.
 
 ## Status
 
-Version 1.0, the first public release; see [CHANGELOG.md](CHANGELOG.md). The default settings are those of a Dhaka
+Version 1.0.1; see [CHANGELOG.md](CHANGELOG.md). The default settings are those of a Dhaka
 2024–2025 study. The same inputs and settings always give the same numbers, including the bootstrap intervals.
 Interfaces and file formats may still change in later versions.
 
@@ -30,12 +30,12 @@ Download one of these from the [Releases](https://github.com/Shahidccr/Trajector
 
 | You want | Download | You need |
 |---|---|---|
-| To run it on its own (Windows) | `TrajectoryMap-1.0-windows-portable.zip` | Nothing. Unzip it anywhere and start `TrajectoryMap.exe`; Java is inside. |
-| To run it on its own (Linux, macOS, Windows) | `trajectorymap-1.0.jar` | Java 8 or newer: double-click the jar, or `java -jar trajectorymap-1.0.jar`. |
-| To use it inside MeteoInfoMap | `trajectorymap-1.0.jar` | [MeteoInfoMap](http://www.meteothink.org/) 4.x. |
+| To run it on its own (Windows) | `TrajectoryMap-1.0.1-windows-portable.zip` | Nothing. Unzip it anywhere and start `TrajectoryMap.exe`; Java is inside. |
+| To run it on its own (Linux, macOS, Windows) | `trajectorymap-1.0.1.jar` | Java 8 or newer: double-click the jar, or `java -jar trajectorymap-1.0.1.jar`. |
+| To use it inside MeteoInfoMap | `trajectorymap-1.0.1.jar` | [MeteoInfoMap](http://www.meteothink.org/) 4.x. |
 
 **Inside MeteoInfoMap:** copy the jar to `<MeteoInfo folder>/plugins/TrajectoryMap/`, start MeteoInfoMap, open
-**Plugins → Plugin Manager**, press **Update List** and tick **TrajectoryMap on/off**. The **Plugins** menu then has
+**Plugin → Plugin Manager**, press **Update List** and tick **TrajectoryMap on/off**. The **Plugin** menu then has
 **Trajectory Map…** and **AQI & Transport Study…**.
 
 **What works where:** everything works in the portable edition and inside MeteoInfoMap. The jar on its own does everything
@@ -52,7 +52,7 @@ HYSPLIT's own `cluster.exe` (the program looks in `plugins/TrajectoryMap/hysplit
 mvn package
 ```
 
-The jar is written to `target/trajectorymap-1.0.jar` and works on Java 8 and newer whichever JDK builds it. The
+The jar is written to `target/trajectorymap-1.0.1.jar` and works on Java 8 and newer whichever JDK builds it. The
 portable edition is built by the steps in [build.yml](.github/workflows/build.yml). The folder `src/main/java/org/meteoinfo/geo/plugin` holds
 compile-time stubs of MeteoInfoMap's plugin interfaces; MeteoInfoMap supplies the real classes at run time, so they are
 left out of the jar.
@@ -75,7 +75,7 @@ tutorial opens inside the plugin: **Help → Tutorial** (F1) in Trajectory Map, 
    02-Daily-Concentration/    72-hour cdump runs (backward and forward)
    03-Monthly-Concentration/  whole-month cdump runs (backward and forward)
    ```
-2. **Plugins → AQI & Transport Study → Inputs & Settings → Fill all from one folder…**, choose the folder.
+2. **Plugin → AQI & Transport Study → Inputs & Settings → Fill all from one folder…**, choose the folder.
 3. Check the receptor, its name, the local-time offset, the seasons, the arrival sector and the other settings, then
    press **Run analysis**.
 4. Browse the figures and tables on the left. **Export all…** writes figures (PNG, layered SVG, PDF), tables
@@ -115,7 +115,7 @@ mean CWT of each quadrant are written to the run notes. Figure texts can use `{c
 
 **Trajectory Map**
 
-**Plugins → Trajectory Map → File → Open Trajectory Folder(s)…**, then use the **Analysis** menu for frequency, PSCF,
+**Plugin → Trajectory Map → File → Open Trajectory Folder(s)…**, then use the **Analysis** menu for frequency, PSCF,
 CWT, RTWC, SQRT-CWT or cluster analysis, and **File → Page Layout…** for a print-ready map.
 
 ## Features
@@ -179,7 +179,7 @@ The program includes free libraries and map data under their own licences; the n
 
 If you use TrajectoryMap in your work, please cite it as:
 
-> Islam, S. (2026). TrajectoryMap: a MeteoInfoMap plugin for HYSPLIT trajectory and dispersion analysis (version 1.0)
+> Islam, S. (2026). TrajectoryMap: a MeteoInfoMap plugin for HYSPLIT trajectory and dispersion analysis (version 1.0.1)
 > [Computer software]. https://github.com/Shahidccr/TrajectoryMap
 
 GitHub's **Cite this repository** button gives the same reference as BibTeX (from [CITATION.cff](CITATION.cff)).
