@@ -24,6 +24,8 @@ Interfaces and file formats may still change in later versions.
 
 ## Installation
 
+Step by step with pictures: **[installation guide](docs/INSTALL.md)**.
+
 Download one of these from the [Releases](https://github.com/Shahidccr/TrajectoryMap/releases) page:
 
 | You want | Download | You need |
