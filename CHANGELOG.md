@@ -12,6 +12,8 @@ Calculations, figures and tables are the same as in 1.0.
 
 ## [1.0] - first public release
 
+Developed since August 2026. First published on GitHub on 31 December 2026.
+
 - **Trajectory Map**: trajectory and cdump maps, filter by season, month and start height, grid statistics (frequency, PSCF, CWT, RTWC, SQRT-CWT, CFA),
   clustering (Ward, HYSPLIT method, k-means, `cluster.exe`), 3D view, animation, weather maps and page layout.
 - **AQI & Transport Study**: daily air-quality values linked to trajectories and dispersion runs, within-month regression with block

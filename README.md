@@ -18,7 +18,8 @@ seasonal transport study with one button.
 
 ## Status
 
-Version 1.0.1; see [CHANGELOG.md](CHANGELOG.md). The default settings are those of a Dhaka
+Version 1.0.1; see [CHANGELOG.md](CHANGELOG.md). Developed since August 2026 and first published on GitHub on
+31 December 2026. The default settings are those of a Dhaka
 2024–2025 study. The same inputs and settings always give the same numbers, including the bootstrap intervals.
 Interfaces and file formats may still change in later versions.
 
