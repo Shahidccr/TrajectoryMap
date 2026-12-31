@@ -1,0 +1,33 @@
+name: Bug report
+description: Something fails or a number looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Attach only data you are allowed to share.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Menu path or button, and the settings used.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Error message, numbers or a screenshot.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: TrajectoryMap 1.0, MeteoInfoMap 4.3.1, Java 8, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample input (optional)
+      description: A few tdump files, one cdump file or a few rows of the AQI CSV.

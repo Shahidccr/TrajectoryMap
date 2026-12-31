@@ -1,0 +1,417 @@
+<html><head><style>body{font-family:SansSerif;font-size:11pt;margin:10px} h1{font-size:17pt;color:#1f3a5f} h2{font-size:14pt;color:#1f3a5f;border-bottom:1px solid #ccc} h3{font-size:12pt;color:#333} table{border-collapse:collapse} td,th{border:1px solid #bbb;padding:3px 6px} th{background:#eef2f7} pre{background:#f4f4f4;padding:6px;font-family:Monospaced;font-size:10pt} code{font-family:Monospaced}</style></head><body><h1>TrajectoryMap tutorial</h1>
+<p>A short guide to the plugin: what to prepare, which buttons to press, and how each number is calculated.</p>
+<hr />
+<h2>1. The two tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AQI &amp; Transport Study</strong></td>
+<td>One-button analysis that links a daily air-quality series at a receptor (AQI, PM2.5, PM10, a gas or another quantity) to HYSPLIT trajectories and dispersion runs: clusters, PSCF/CWT maps, within-month regression with bootstrap intervals, local retention, figures, tables and Excel files.</td>
+</tr>
+<tr>
+<td><strong>Trajectory Map</strong></td>
+<td>Interactive work with any trajectory or cdump set: maps, filters, grid statistics (frequency, PSCF, CWT, RTWC, SQRT-CWT, CFA), clustering, animation and a print layout.</td>
+</tr>
+</tbody>
+</table>
+<p>In the program they are the first two buttons; in MeteoInfoMap they are in the <strong>Plugins</strong> menu
+(see README).
+This tutorial also opens inside the plugin: <strong>Help &#8594; Tutorial</strong> (F1) in Trajectory Map, or <strong>Help &amp; tutorial</strong> in the
+study window.</p>
+<h2>2. Prepare the inputs</h2>
+<p>Put everything in one folder. Names below are what <strong>Fill all from one folder&#8230;</strong> looks for; you can also pick each
+folder by hand.</p>
+<pre><code>My-Study/
+&#9500;&#9472;&#9472; 00-Daily-AQI/              file with the daily values (CSV or text)
+&#9500;&#9472;&#9472; 01-Trajectories/
+&#9474;   &#9500;&#9472;&#9472; Backward/              HYSPLIT backward tdump files (sub-folders allowed)
+&#9474;   &#9492;&#9472;&#9472; Forward/               HYSPLIT forward tdump files
+&#9500;&#9472;&#9472; 02-Daily-Concentration/    72 h cdump runs, one per day (backward and forward)
+&#9492;&#9472;&#9472; 03-Monthly-Concentration/  whole-month cdump runs (backward and forward)
+</code></pre>
+<p><strong>Daily values.</strong> A text file with a header line, a date column and a value column. Any number of years is accepted.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What is accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separator</td>
+<td>Comma, semicolon or tab; found from the header line. With semicolons or tabs a decimal comma (<code>35,4</code>) is read too.</td>
+</tr>
+<tr>
+<td>Date column</td>
+<td><code>date</code>, <code>day</code>, <code>archive_date</code>, <code>timestamp</code> or a name that begins with "date". Other names: write the name or number in <strong>date</strong>.</td>
+</tr>
+<tr>
+<td>Value column</td>
+<td><code>AQI</code>, <code>value</code>, <code>cityaqi</code> or <code>archive_value</code>; for another quantity a column named like the quantity (<code>PM2.5</code>) or <code>value</code>. Other names: write the name or number in <strong>value</strong>.</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td><code>2024-01-31</code>, <code>20240131</code>, <code>2024/1/31</code>, <code>31/01/2024</code> or <code>01/31/2024</code>, also with <code>.</code> or <code>-</code>, and with a time after the date.</td>
+</tr>
+<tr>
+<td>Hourly rows</td>
+<td>Several rows of one date are averaged to a daily mean.</td>
+</tr>
+<tr>
+<td>Missing values</td>
+<td>Empty, <code>NA</code>, <code>NaN</code>, <code>-999</code>, <code>-9999</code> and every other negative value.</td>
+</tr>
+<tr>
+<td>Quotation marks</td>
+<td><code>"1,234.5"</code> is read as 1234.5, and a comma inside quotation marks does not start a new column.</td>
+</tr>
+</tbody>
+</table>
+<p>For dates such as <code>03/04/2024</code> the order is found from the file: a first number above 12 means day/month, a second number above
+12 means month/day. If no date decides it, day/month is used and a note asks you to set <strong>date order</strong>. Rows without a
+real date (31 February, the year 2204, a last row "Total") are skipped, and the notes after the run say how many.</p>
+<p>Two more columns are optional: <code>status</code> (<code>matched</code> / <code>conflict</code> / <code>missing</code>) and <code>reported_date</code>. A day whose bulletin date
+differs from its own date counts as a conflict and is left out of the statistics.</p>
+<p><strong>Trajectories.</strong> Standard HYSPLIT tdump files, single or multi-trajectory, started at the receptor. The text below
+assumes 72-hour runs; the study uses the length that most trajectories have and leaves out runs that ended earlier. Keep
+HYSPLIT's hourly output. With several heights, the first height of each start time is used. Several start times per day are
+fine; each start is one "arrival".</p>
+<p><strong>Concentration runs.</strong> HYSPLIT binary cdump files. The plugin sorts them by length: runs of up to 96 h are <em>daily</em>,
+runs of 600 h or more are <em>monthly</em>. Backward runs give the source sensitivity; forward runs give the dispersion.</p>
+<p>Only the daily file and backward trajectories are needed for the core analysis. Leave a field empty and the figures
+that need it are skipped.</p>
+<h2>3. Run the AQI &amp; Transport Study</h2>
+<ol>
+<li><strong>Plugins &#8594; AQI &amp; Transport Study &#8594; Inputs &amp; Settings.</strong></li>
+<li>Press <strong>Fill all from one folder&#8230;</strong> and choose <code>My-Study</code>. Check the five paths.</li>
+<li>Check the settings:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Receptor (lat, lon), local day = UTC +</td>
+<td>23.796, 90.4248, +6</td>
+<td>Site and time zone. Arrivals are assigned to local calendar days.</td>
+</tr>
+<tr>
+<td>Receptor name</td>
+<td>Dhaka</td>
+<td>Name written in figures and tables.</td>
+</tr>
+<tr>
+<td>Columns of this file: date, value, date order</td>
+<td>empty, empty, AUTO</td>
+<td>Only for files whose columns or dates are not found by themselves.</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td>AQI</td>
+<td>What the file contains. Choose from the list or write your own name with the unit in brackets, such as <code>Black carbon (ng/m&#179;)</code>. The name and unit are used in every figure, table and file.</td>
+</tr>
+<tr>
+<td>convert to US AQI</td>
+<td>off</td>
+<td>For PM2.5 or PM10 in &#181;g/m&#179;: computes the US AQI of each day (section 5.1) and analyses that.</td>
+</tr>
+<tr>
+<td>Limits: high, very high</td>
+<td>150 / 200</td>
+<td>Thresholds for PSCF and high-day counts. PM2.5 sets 55.4 / 125.4 and PM10 254 / 354 &#181;g/m&#179;, the same US AQI classes. For gases and your own quantity you write them.</td>
+</tr>
+<tr>
+<td>CWT colour classes from the data</td>
+<td>off for AQI, on for others</td>
+<td>Seven rounded class limits up to the highest value, instead of 25, 50, &#8230; 200.</td>
+</tr>
+<tr>
+<td>Seasons</td>
+<td>Bangladesh 4 seasons</td>
+<td>Or Bangladesh 3, Northern/Southern Hemisphere, or <strong>Custom</strong> (<code>Dry: Nov-Apr; Wet: May-Oct</code>).</td>
+</tr>
+<tr>
+<td>Clusters per direction</td>
+<td>5</td>
+<td>Number of trajectory clusters, backward and forward.</td>
+</tr>
+<tr>
+<td>Clustering method</td>
+<td>Ward</td>
+<td>Or the HYSPLIT method, or HYSPLIT's own <code>cluster.exe</code>.</td>
+</tr>
+<tr>
+<td>PSCF / CWT cell, min dates</td>
+<td>0.5&#176;, 5 and 10</td>
+<td>Grid size; a cell is mapped only with arrivals from at least this many distinct days.</td>
+</tr>
+<tr>
+<td>PSCF / CWT weights</td>
+<td>fixed counts 10, 20, 80</td>
+<td>Weights for cells with few endpoints (section 5.3). <strong>Study default</strong> and <strong>TrajStat default</strong> fill in the numbers.</td>
+</tr>
+<tr>
+<td>Arrival sector, share at</td>
+<td>NW, 48 h</td>
+<td>Sector tested by the regression, and the hour before arrival at which positions are read.</td>
+</tr>
+<tr>
+<td>Block bootstrap</td>
+<td>3,000 &#215; 7-day, seed 4125</td>
+<td>Confidence intervals; the seed makes them repeatable.</td>
+</tr>
+<tr>
+<td>Dispersion distances</td>
+<td>100 / 500 km</td>
+<td>"Local" and "far" radii for retention.</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Press <strong>OK</strong>; the analysis starts. A full two-year run takes a few minutes.
+   Read the notes that appear at the end. If the trajectories start more than 25 km from the receptor in the settings, the
+   button <strong>Use detected point and run again</strong> corrects the receptor. Other notes tell you when the UTC offset does not fit
+   the longitude (more than 2 hours off), or when fewer than 1% of the days are above the high limit.</li>
+<li>Browse figures and tables in the list on the left. Figures have style controls beside the preview (colours,
+   fonts, texts); tables use <strong>Table style&#8230;</strong>. <strong>Export selected&#8230;</strong> saves only the item shown.</li>
+<li><strong>Export all&#8230;</strong> writes everything to a folder. <strong>Cluster layout (HYSPLIT style)&#8230;</strong> opens the four-panel cluster page.</li>
+</ol>
+<h2>4. What comes out</h2>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figures (PNG, layered SVG, PDF)</td>
+<td>Residence maps, timeline of the daily values, cluster mean paths, WPSCF and WCWT maps by season, arrival-share association, retention estimates, daily and monthly dispersion maps, seasonal paths.</td>
+</tr>
+<tr>
+<td>Tables (CSV, HTML, Excel)</td>
+<td>Daily values by season, clusters, retention models, radii, cell summaries, sensitivity checks, path statistics.</td>
+</tr>
+<tr>
+<td><code>Study-Tables.xlsx</code>, <code>Study-Data.xlsx</code></td>
+<td>All tables, and the daily and per-trajectory data, one sheet each.</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>Daily file (value, sector share, retention, R50) and trajectory file (cluster, distance, sector flags).</td>
+</tr>
+<tr>
+<td><code>GIS/</code></td>
+<td>Cells and cluster paths as GeoJSON, dispersion shares as ASCII grids.</td>
+</tr>
+<tr>
+<td><code>Key_numbers.txt</code></td>
+<td>The numbers quoted in a write-up, in sentences.</td>
+</tr>
+<tr>
+<td><code>source/</code></td>
+<td>The plugin source code used for the run.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. How the calculations work</h2>
+<p>The text says AQI, the default. With another quantity, read its name and unit instead.</p>
+<h3>5.1 Linking AQI to arrivals</h3>
+<p>Each trajectory start time (UTC) is shifted by the UTC offset to a <strong>local calendar day</strong> and gets that day's AQI.
+Days without a verified AQI are dropped. The <strong>monthly anomaly</strong> of a day is its AQI minus the mean of its year&#8211;month.</p>
+<p><strong>US AQI from PM2.5 or PM10.</strong> With <strong>convert to US AQI</strong>, the daily mean <em>C</em> is first cut to one decimal (PM2.5) or to a whole
+number (PM10). The AQI then follows from the class that contains <em>C</em>:</p>
+<pre><code>AQI = (Ihi - Ilo) / (Chi - Clo) x (C - Clo) + Ilo      rounded to a whole number
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>AQI class (Ilo to Ihi)</th>
+<th>PM2.5, &#181;g/m&#179; (Clo to Chi)</th>
+<th>PM10, &#181;g/m&#179; (Clo to Chi)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 50</td>
+<td>0.0 to 9.0</td>
+<td>0 to 54</td>
+</tr>
+<tr>
+<td>51 to 100</td>
+<td>9.1 to 35.4</td>
+<td>55 to 154</td>
+</tr>
+<tr>
+<td>101 to 150</td>
+<td>35.5 to 55.4</td>
+<td>155 to 254</td>
+</tr>
+<tr>
+<td>151 to 200</td>
+<td>55.5 to 125.4</td>
+<td>255 to 354</td>
+</tr>
+<tr>
+<td>201 to 300</td>
+<td>125.5 to 225.4</td>
+<td>355 to 424</td>
+</tr>
+<tr>
+<td>301 to 500</td>
+<td>225.5 to 325.4</td>
+<td>425 to 604</td>
+</tr>
+</tbody>
+</table>
+<p>These are the EPA breakpoints of 2024 (40 CFR Part 58, Appendix G). Above the last class its line is continued. For example,
+12.0 &#181;g/m&#179; of PM2.5 gives an AQI of 56. The monthly anomalies are computed from the AQI, and the run notes and the README of the
+export say that the AQI was computed. An AQI made from one pollutant is not the same as a published AQI that takes the worst
+of several pollutants.</p>
+<h3>5.2 Trajectory clustering</h3>
+<ul>
+<li><strong>Ward (default).</strong> Each trajectory is the vector of its hourly positions at ages 1&#8211;72 h, relative to the receptor,
+  with longitude multiplied by cos(receptor latitude) so that a degree means about the same distance in both
+  directions. Ward's hierarchical method merges, at each step, the two groups whose union adds the least
+  within-group variance; the tree is cut at <em>k</em> clusters.</li>
+<li><strong>HYSPLIT method.</strong> A Java version of HYSPLIT's own algorithm (same result as <code>cluster.exe</code>): spatial variance on the
+  sphere, merging the pair that raises the total spatial variance (TSV) least. The <strong>Cluster layout</strong> page shows the
+  TSV change used to choose <em>k</em>.</li>
+</ul>
+<p>For each cluster the plugin reports the number of arrivals, its share, mean AQI and the share of high days.</p>
+<h3>5.3 PSCF and CWT</h3>
+<p>The map is cut into cells (default 0.5&#176;). Every hourly endpoint (ages 1&#8211;72 h) of every linked arrival falls in one
+cell. For a cell with <em>n</em> endpoints:</p>
+<ul>
+<li><strong>PSCF</strong> = <em>m</em> / <em>n</em>, where <em>m</em> is the number of endpoints from days with AQI above the high threshold:
+  the probability that air through the cell arrives on a high day.</li>
+<li><strong>CWT</strong> = mean AQI of the <em>n</em> endpoints: the typical AQI of days whose air passed the cell. CWT needs no threshold
+  and separates moderate from strong source regions.</li>
+</ul>
+<p>Few endpoints give unstable values, so both are multiplied by a <strong>weight</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoints in cell</th>
+<th>&#8804; 10</th>
+<th>11&#8211;20</th>
+<th>21&#8211;80</th>
+<th>&gt; 80</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weight</td>
+<td>0.05</td>
+<td>0.42</td>
+<td>0.72</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<p>giving <strong>WPSCF</strong> and <strong>WCWT</strong>. The three limits and four weights can be changed. There are two ways to count:</p>
+<ul>
+<li><strong>Fixed endpoint counts</strong> (default): the limits are numbers of endpoints, as in the table above.</li>
+<li><strong>Relative to the mean count (TrajStat style)</strong>: the limits are multiples of the mean number of endpoints per occupied cell of
+  the same map. The TrajStat default is 1.00 above 3 times the mean, 0.70 above 1.5 times, 0.42 above the mean and 0.17 for the
+  rest. Choose this for short records or few trajectories per day, where fixed counts would weigh down every cell.</li>
+</ul>
+<p>The weights used are written in the table notes and in the README of the export. A cell is shown only if its endpoints come from at least 5 distinct days (10 in the
+stricter check), so a single episode cannot create a hot spot.</p>
+<h3>5.4 Daily arrival-sector share</h3>
+<p>For each arrival, the position <em>h</em> hours before arrival (default 48) is compared with the receptor. Quadrants are
+split at the receptor's latitude and longitude: NW means north of the receptor latitude and west of its longitude.
+A position exactly on the latitude counts as north, one exactly on the longitude as east.
+The <strong>sector share</strong> of a day is the fraction of that day's arrivals in the sector (0 to 1). Days with share 1 or 0
+are reported as "all-sector" and "no-sector" days.</p>
+<p><strong>AUTO</strong> picks the quadrant whose mapped cells have the highest endpoint-weighted mean CWT. Because the same data
+choose and test the sector, treat an AUTO result as exploratory.</p>
+<h3>5.5 Within-month regression</h3>
+<p>The question: <em>within the same month, are days with more air from the sector more polluted?</em> The model is</p>
+<pre>AQI(d) = a(year-month of d) + b1 * share(d)  [+ b2 * retention(d)] + e(d)</pre>
+
+<p>The year&#8211;month intercepts a remove seasonal and month-to-month differences (emissions, weather regime), so
+b comes only from day-to-day contrasts inside each month. It is fitted by least squares on values centred
+within each year&#8211;month. Results are shown as AQI points per <strong>25 percentage points</strong> (0.25 b).
+The table also gives the unadjusted slope (no month terms) and checks at 24 h and 72 h, with UTC days, and with all
+reports.</p>
+<h3>5.6 Block bootstrap</h3>
+<p>Daily AQI is autocorrelated: tomorrow resembles today. Resampling single days would break that and give intervals
+that are too narrow. So, within each year&#8211;month:</p>
+<ol>
+<li>draw &#8968;31 / 7&#8969; = 5 random start days;</li>
+<li>take 7 consecutive days from each start, wrapping from the month's end to its start (circular blocks);</li>
+<li>refit the regression on this resampled data.</li>
+</ol>
+<p>This is repeated 3,000 times; the 2.5th and 97.5th percentiles of the slopes are the <strong>95% interval</strong>. Random draws
+use NumPy's PCG64 generator seeded with 4125, so the plugin reproduces a Python analysis exactly. Seasonal models
+reuse the same draws, restricted to their months.</p>
+<h3>5.7 Retention and dispersion</h3>
+<p>For each daily 72 h backward concentration run, the plugin sums the near-surface weight over all periods and
+measures distances from the receptor (great-circle):</p>
+<ul>
+<li><strong>Local retention</strong> = share of the weight within 100 km. High retention means the air that reached the city had
+  stayed nearby, so local emissions accumulate.</li>
+<li><strong>R50 / R90</strong> = radius containing 50% / 90% of the weight.</li>
+<li>Far share = weight beyond 500 km.</li>
+</ul>
+<p>Retention enters the regression as the second predictor; the 500 km share and R50 are sensitivity variants.
+Dispersion maps show the mean normalised field for daily runs by season and for whole-month runs.</p>
+<h3>5.8 Sensitivity checks</h3>
+<p>Grid size (0.25&#176;, 0.5&#176;, 1&#176;), the endpoint count for full weight (61, 81, 101; with relative weights 2.5, 3 and 3.5 times the mean), unweighted CWT, minimum days
+(5 or 10), days and mean AQI by year, and the alternative retention measures. These show whether the conclusions depend on one choice.</p>
+<h2>6. Trajectory Map in five minutes</h2>
+<ol>
+<li><strong>Plugins &#8594; Trajectory Map &#8594; File &#8594; Open Trajectory Folder(s)&#8230;</strong> and pick the tdump folders.</li>
+<li>Under <strong>Filter trajectories</strong> in the side panel, choose a season, month or start height. The map, the analyses and the
+   exports then use only those trajectories; <strong>Show all</strong> brings the rest back. In the <strong>Map</strong> layer list, click a layer to show or hide
+   it, and drag it (or use <strong>&#9650; Up / &#9660; Down</strong>) to change the drawing order: the top of the list is drawn on top.
+   For example, move <strong>Boundaries</strong> above the trajectory layers to see country borders over dense line bundles;
+   <strong>View &#8594; Color Settings&#8230;</strong> sets their colour.</li>
+<li><strong>File &#8594; Import Concentration Data&#8230;</strong> links daily values to the trajectories. A window asks for the column, the UTC offset of
+   the days (suggested from the longitude), the order of day and month and the negative values when the file leaves them open.</li>
+<li><strong>Analysis</strong> menu: frequency, PSCF, CWT, RTWC, SQRT-CWT, CFA (grid settings: cell size, weights, minimum days,
+   significance test), <strong>Cluster Analysis&#8230;</strong> (Ward, HYSPLIT method, k-means, <code>cluster.exe</code>) and
+   <strong>Cluster Plots (HYSPLIT style)&#8230;</strong>.</li>
+<li><strong>View &#8594; Show Trajectory Lines</strong> hides the lines so that the result can be seen; the analysis still uses all trajectories. To
+   leave trajectories out, untick their layer.</li>
+<li><strong>File &#8594; Open cdump Folder(s)&#8230;</strong> for concentration maps; <strong>File &#8594; Animate Concentration (cdump)&#8230;</strong> plays them or
+   saves GIF/MP4.</li>
+<li><strong>File &#8594; Page Layout&#8230;</strong> adds title, legend, scale bar and north arrow; export PNG at any dpi, layered SVG, PDF,
+   KML/KMZ, GeoTIFF or shapefile.</li>
+</ol>
+<h2>7. Reproducibility and troubleshooting</h2>
+<ul>
+<li><strong>Same inputs + same settings = same numbers</strong>, including bootstrap intervals (fixed seed). Each export records the
+  settings in <code>README.txt</code> and includes the source code.</li>
+<li><strong>"The daily file has no &#8230; column"</strong>: check <strong>Quantity</strong>, or write the name or number of the column in <strong>value</strong>. The message
+  lists the columns of your file.</li>
+<li><strong>Wrong dates</strong>: if every day in the file is 12 or less, set <strong>date order</strong>.</li>
+<li><strong>"The limits probably do not suit &#8230;"</strong>: fewer than 1% of the days are above the high limit. Choose limits that fit the quantity.</li>
+<li><strong>Not enough memory</strong>: clustering keeps the distance of every pair of trajectories, about 0.9 GB for ten years with four
+  starts per day. Use fewer trajectories or give Java more memory (<code>-Xmx</code>).</li>
+<li><strong>Empty maps</strong>: check the receptor coordinates and the UTC offset; a wrong offset links arrivals to the wrong days.</li>
+<li><strong>Too few mapped cells</strong>: lower <em>min dates</em> or use a larger cell.</li>
+<li><strong>HYSPLIT <code>cluster.exe</code> not found</strong>: put HYSPLIT in <code>C:/hysplit</code> (the program asks once before it uses it) or copy its <code>exec</code> programs to
+  <code>plugins/TrajectoryMap/hysplit</code>. Ward and the HYSPLIT method need no external program.</li>
+<li><strong>Weather map cannot open a file</strong>: use the portable edition or run inside MeteoInfoMap; the jar on its own has no
+  NetCDF/GRIB reader. NcML and XML files are refused.</li>
+<li><strong>"The model top &#8230; is not known"</strong>: put the file <code>File-Provenance.csv</code> (columns <code>file</code>, <code>model_top_m_agl</code>) into the folder of
+  the trajectories. Nothing else depends on it.</li>
+</ul>
+<hr />
+<p>TrajectoryMap &#169; 2026 Shahidul Islam (shahidccr@gmail.com). Free software under the GNU Lesser General Public License,
+version 3 or later.</p></body></html>
