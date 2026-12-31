@@ -6,7 +6,7 @@
 
     <groupId>org.meteothink</groupId>
     <artifactId>trajectorymap</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <packaging>jar</packaging>
     <name>TrajectoryMap</name>
 
@@ -49,6 +49,7 @@
             <resource><directory>src/main/resources</directory></resource>
             <resource><directory>src/main/java</directory><targetPath>source/src/main/java</targetPath><includes><include>**/*.java</include></includes></resource>
             <resource><directory>${project.basedir}</directory><targetPath>source</targetPath><includes><include>pom.xml</include></includes></resource>
+            <resource><directory>${project.basedir}</directory><targetPath>META-INF</targetPath><includes><include>THIRD-PARTY-NOTICES.md</include></includes></resource>
         </resources>
         <plugins>
             <plugin>

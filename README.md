@@ -18,7 +18,7 @@ seasonal transport study with one button.
 
 ## Status
 
-Version 1.0.1; see [CHANGELOG.md](CHANGELOG.md). Developed since August 2026 and first published on GitHub on
+Version 1.0.2; see [CHANGELOG.md](CHANGELOG.md). Developed since August 2026 and first published on GitHub on
 31 December 2026. The default settings are those of a Dhaka
 2024–2025 study. The same inputs and settings always give the same numbers, including the bootstrap intervals.
 Interfaces and file formats may still change in later versions.
@@ -31,9 +31,9 @@ Download one of these from the [Releases](https://github.com/Shahidccr/Trajector
 
 | You want | Download | You need |
 |---|---|---|
-| To run it on its own (Windows) | `TrajectoryMap-1.0.1-windows-portable.zip` | Nothing. Unzip it anywhere and start `TrajectoryMap.exe`; Java is inside. |
-| To run it on its own (Linux, macOS, Windows) | `trajectorymap-1.0.1.jar` | Java 8 or newer: double-click the jar, or `java -jar trajectorymap-1.0.1.jar`. |
-| To use it inside MeteoInfoMap | `trajectorymap-1.0.1.jar` | [MeteoInfoMap](http://www.meteothink.org/) 4.x. |
+| To run it on its own (Windows) | `TrajectoryMap-1.0.2-windows-portable.zip` | Nothing. Unzip it anywhere and start `TrajectoryMap.exe`; Java is inside. |
+| To run it on its own (Linux, macOS, Windows) | `trajectorymap-1.0.2.jar` | Java 8 or newer: double-click the jar, or `java -jar trajectorymap-1.0.2.jar`. |
+| To use it inside MeteoInfoMap | `trajectorymap-1.0.2.jar` | [MeteoInfoMap](http://www.meteothink.org/) 4.x. |
 
 **Inside MeteoInfoMap:** copy the jar to `<MeteoInfo folder>/plugins/TrajectoryMap/`, start MeteoInfoMap, open
 **Plugin → Plugin Manager**, press **Update List** and tick **TrajectoryMap on/off**. The **Plugin** menu then has
@@ -53,7 +53,7 @@ HYSPLIT's own `cluster.exe` (the program looks in `plugins/TrajectoryMap/hysplit
 mvn package
 ```
 
-The jar is written to `target/trajectorymap-1.0.1.jar` and works on Java 8 and newer whichever JDK builds it. The
+The jar is written to `target/trajectorymap-1.0.2.jar` and works on Java 8 and newer whichever JDK builds it. The
 portable edition is built by the steps in [build.yml](.github/workflows/build.yml). The folder `src/main/java/org/meteoinfo/geo/plugin` holds
 compile-time stubs of MeteoInfoMap's plugin interfaces; MeteoInfoMap supplies the real classes at run time, so they are
 left out of the jar.
@@ -180,7 +180,7 @@ The program includes free libraries and map data under their own licences; the n
 
 If you use TrajectoryMap in your work, please cite it as:
 
-> Islam, S. (2026). TrajectoryMap: a MeteoInfoMap plugin for HYSPLIT trajectory and dispersion analysis (version 1.0.1)
+> Islam, S. (2026). TrajectoryMap: a MeteoInfoMap plugin for HYSPLIT trajectory and dispersion analysis (version 1.0.2)
 > [Computer software]. https://github.com/Shahidccr/TrajectoryMap
 
 GitHub's **Cite this repository** button gives the same reference as BibTeX (from [CITATION.cff](CITATION.cff)).

@@ -26,24 +26,24 @@ jobs:
         run: |
           python tools/make_demo_data.py
           for java in "$JAVA_HOME_8_X64" "$JAVA_HOME_21_X64"; do
-            "$java/bin/java" -Djava.awt.headless=true -cp "target/trajectorymap-1.0.1.jar;target/test-classes;target/classes" \
-              org.meteothink.trajmap.SmokeTest target/trajectorymap-1.0.1.jar demo-data target/smoke
+            "$java/bin/java" -Djava.awt.headless=true -cp "target/trajectorymap-1.0.2.jar;target/test-classes;target/classes" \
+              org.meteothink.trajmap.SmokeTest target/trajectorymap-1.0.2.jar demo-data target/smoke
           done
       - name: Build the portable Windows edition
         run: |
           mvn -B -f portable/pom.xml package
-          "$JAVA_HOME_21_X64/bin/jpackage" --type app-image --name TrajectoryMap --app-version 1.0.1 \
-            --vendor "Shahidul Islam" --input portable/target/app --main-jar trajectorymap-1.0.1.jar \
+          "$JAVA_HOME_21_X64/bin/jpackage" --type app-image --name TrajectoryMap --app-version 1.0.2 \
+            --vendor "Shahidul Islam" --input portable/target/app --main-jar trajectorymap-1.0.2.jar \
             --main-class org.meteothink.trajmap.TrajectoryMapApp --java-options -XX:MaxRAMPercentage=60 --dest target/dist
           powershell -NoProfile -ExecutionPolicy Bypass -File tools/exe_utf8.ps1 target/dist/TrajectoryMap/TrajectoryMap.exe
           cp COPYING COPYING.LESSER THIRD-PARTY-NOTICES.md target/dist/TrajectoryMap/
       - uses: actions/upload-artifact@v7
         with:
           name: trajectorymap-jar
-          path: target/trajectorymap-1.0.1.jar
+          path: target/trajectorymap-1.0.2.jar
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
-          name: TrajectoryMap-1.0.1-windows-portable
+          name: TrajectoryMap-1.0.2-windows-portable
           path: target/dist
           if-no-files-found: error

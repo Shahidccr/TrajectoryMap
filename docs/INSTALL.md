@@ -24,9 +24,9 @@ From the download page to the first run, in about five minutes. TrajectoryMap is
 
    | You want | Download |
    |---|---|
-   | **A.** A program for Windows. Choose this if you are not sure. | `TrajectoryMap-1.0.1-windows-portable.zip` |
-   | **B.** A plugin in MeteoInfoMap | `trajectorymap-1.0.1.jar` |
-   | **C.** Linux, macOS, or Windows with your own Java | `trajectorymap-1.0.1.jar` |
+   | **A.** A program for Windows. Choose this if you are not sure. | `TrajectoryMap-1.0.2-windows-portable.zip` |
+   | **B.** A plugin in MeteoInfoMap | `trajectorymap-1.0.2.jar` |
+   | **C.** Linux, macOS, or Windows with your own Java | `trajectorymap-1.0.2.jar` |
    | Data to try it with | `TrajectoryMap-demo-data.zip` |
 
    Do not use **Source code** or the green **Code** button. They hold the program text for developers, not a program you can start.
@@ -39,7 +39,7 @@ If the browser asks whether to keep the file, choose **Keep**. Later versions ha
 
 You need 64-bit Windows and about 200 MB of disk space. Java is inside, and no administrator rights are needed.
 
-1. Right-click `TrajectoryMap-1.0.1-windows-portable.zip`, choose **Extract All…**, pick a folder such as `D:\TrajectoryMap` and press
+1. Right-click `TrajectoryMap-1.0.2-windows-portable.zip`, choose **Extract All…**, pick a folder such as `D:\TrajectoryMap` and press
    **Extract**. Do not start the program from inside the zip.
 2. In the extracted folder, open `TrajectoryMap`. Keep these files and folders together:
 
@@ -70,7 +70,7 @@ You need [MeteoInfoMap](http://www.meteothink.org/) 4.x. Start it once to see th
    MeteoInfo\
    └── plugins\
        └── TrajectoryMap\
-           └── trajectorymap-1.0.1.jar
+           └── trajectorymap-1.0.2.jar
    ```
 
 2. Start MeteoInfoMap and choose **Plugin → Plugin Manager**.
@@ -88,7 +88,7 @@ You need [MeteoInfoMap](http://www.meteothink.org/) 4.x. Start it once to see th
 2. Double-click the jar, or open a terminal in its folder and type:
 
    ```
-   java -jar trajectorymap-1.0.1.jar
+   java -jar trajectorymap-1.0.2.jar
    ```
 
 The same start window opens. Only NetCDF and GRIB weather files cannot be opened this way. macOS has not been tested.
@@ -103,7 +103,7 @@ The same start window opens. Only NetCDF and GRIB weather files cannot be opened
 You can compare your download with the original. In PowerShell, in the download folder:
 
 ```
-Get-FileHash TrajectoryMap-1.0.1-windows-portable.zip
+Get-FileHash TrajectoryMap-1.0.2-windows-portable.zip
 ```
 
 The long number must be the one in `SHA256SUMS.txt` on the download page. Capital and small letters do not matter.
@@ -123,7 +123,7 @@ Close the program first. For the plugin, close MeteoInfoMap.
 |---|---|
 | Nothing happens when you start `TrajectoryMap.exe` | Extract the whole zip first, and keep `app` and `runtime` beside the `.exe`. |
 | Windows blocks it and there is no **Run anyway** | Your computer, or your organisation, allows only signed programs. Use way C, or ask your administrator. |
-| The jar opens as a zip, or arrived as `trajectorymap-1.0.1.jar.zip` | Do not extract it. Its name must end in `.jar`. |
+| The jar opens as a zip, or arrived as `trajectorymap-1.0.2.jar.zip` | Do not extract it. Its name must end in `.jar`. |
 | Double-clicking the jar does nothing | Start it in a terminal (way C, step 2). The message there tells what is missing, usually Java. |
 | TrajectoryMap is not in the Plugin Manager | Press **Update List**. Check that the jar is in `plugins\TrajectoryMap` and that no other jar is there. Then restart MeteoInfoMap. |
 | The tools are not in the **Plugin** menu | Tick **TrajectoryMap on/off** in the Plugin Manager. |

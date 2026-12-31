@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.meteothink</groupId>
     <artifactId>trajectorymap-portable</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <packaging>pom</packaging>
 
     <repositories>
@@ -19,7 +19,7 @@
         <dependency>
             <groupId>org.meteothink</groupId>
             <artifactId>trajectorymap</artifactId>
-            <version>1.0.1</version>
+            <version>1.0.2</version>
             <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
         </dependency>
         <!-- same version as in MeteoInfo -->

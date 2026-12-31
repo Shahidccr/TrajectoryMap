@@ -2,6 +2,13 @@
 
 Notable changes to TrajectoryMap. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-31
+
+- `THIRD-PARTY-NOTICES.md` now has the licence texts and versions of all bundled libraries, and the link to the source code of
+  the bundled Java version. The same file is inside the jar.
+
+Calculations, figures and tables are the same as in 1.0.1.
+
 ## [1.0.1] - 2026-12-31
 
 - The Plugin Manager of MeteoInfoMap shows the author of the plugin; the field was empty.

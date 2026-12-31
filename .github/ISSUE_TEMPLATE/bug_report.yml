@@ -23,7 +23,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: TrajectoryMap 1.0.1, MeteoInfoMap 4.3.1, Java 8, Windows 11
+      placeholder: TrajectoryMap 1.0.2, MeteoInfoMap 4.3.1, Java 8, Windows 11
     validations:
       required: true
   - type: textarea

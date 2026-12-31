@@ -13,7 +13,7 @@ The tests are plain Java programs without a test library. They use invented data
 ```
 mvn install
 python tools/make_demo_data.py
-java -Djava.awt.headless=true -cp "target/trajectorymap-1.0.1.jar;target/test-classes;target/classes" org.meteothink.trajmap.SmokeTest target/trajectorymap-1.0.1.jar demo-data target/smoke
+java -Djava.awt.headless=true -cp "target/trajectorymap-1.0.2.jar;target/test-classes;target/classes" org.meteothink.trajmap.SmokeTest target/trajectorymap-1.0.2.jar demo-data target/smoke
 ```
 
 Use `:` instead of `;` on Linux and macOS. Run the last line with Java 8 and with Java 21. A test that fails stops with a

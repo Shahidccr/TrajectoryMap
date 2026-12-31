@@ -22,7 +22,7 @@ If a number looks wrong, say which table or figure, which value, and what you ex
    ```
    mvn package
    ```
-3. Copy `target/trajectorymap-1.0.1.jar` to `<MeteoInfo folder>/plugins/TrajectoryMap/` and restart MeteoInfoMap
+3. Copy `target/trajectorymap-1.0.2.jar` to `<MeteoInfo folder>/plugins/TrajectoryMap/` and restart MeteoInfoMap
    completely; a running MeteoInfoMap keeps the old jar.
 
 The code is in `src/main/java/org/meteothink/trajmap/`:
@@ -45,7 +45,7 @@ code there; MeteoInfoMap provides the real classes.
 - Work on a branch, one fix or feature per branch.
 - Keep the code compatible with Java 8 (no `var`, no newer library methods).
 - Keep the plugin self-contained: no new runtime dependencies unless they can be bundled in the jar with a compatible
-  licence (add the licence text under `src/main/resources/org/meteothink/trajmap/`).
+  licence (add its notice and licence text to `THIRD-PARTY-NOTICES.md`).
 - Do not change a default setting of the AQI & Transport Study without saying so in the pull request, because the
   defaults are the settings of the original Dhaka study.
 
